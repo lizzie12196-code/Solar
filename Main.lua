@@ -1674,5 +1674,6 @@ end)
 
 print("[SOLAR] Loaded successfully!")
 print("[SOLAR] Made by liz :3")
+print("[SOLAR] MM2 role detection connected!")
+print("[SOLAR] Spectate and movement controls loaded!")
 print("[SOLAR] Press RIGHT CONTROL to toggle.")
-
