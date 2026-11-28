@@ -227,6 +227,34 @@ for i = 1, 95 do
 end
 
 --========================================================
+-- FIX GALAXY UI LAYERING
+--========================================================
+
+-- Keep galaxy decorations behind every interface element.
+Galaxy.ZIndex = 0
+
+for _, object in ipairs(Galaxy:GetDescendants()) do
+    if object:IsA("GuiObject") then
+        object.ZIndex = 0
+    end
+end
+
+-- Bring the actual interface above the background.
+Header.ZIndex = 5
+Sidebar.ZIndex = 3
+Content.ZIndex = 3
+
+-- Make sure the content can scroll to all its elements.
+Content.AutomaticCanvasSize = Enum.AutomaticSize.None
+
+ContentLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    Content.CanvasSize = UDim2.new(
+        0, 0,
+        0, ContentLayout.AbsoluteContentSize.Y + 25
+    )
+end)
+
+--========================================================
 -- UI HELPERS
 --========================================================
 
