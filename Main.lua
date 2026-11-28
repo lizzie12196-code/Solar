@@ -1,4 +1,3 @@
-
 --========================================================
 -- SOLAR | Made by liz :3
 -- Client-side interface
@@ -878,6 +877,42 @@ local function StartSpectating()
 end
 
 --========================================================
+-- TELEPORT TO SELECTED PLAYER
+--========================================================
+
+local function TeleportToSelectedPlayer()
+    if not SelectedPlayer or not SelectedPlayer.Parent then
+        SetStatus("SELECT A PLAYER FIRST", false)
+        return
+    end
+
+    local targetCharacter = SelectedPlayer.Character
+    local targetRoot = targetCharacter
+        and targetCharacter:FindFirstChild("HumanoidRootPart")
+
+    if not targetRoot then
+        SetStatus("TARGET CHARACTER NOT FOUND", false)
+        return
+    end
+
+    local character = Player.Character
+    local myRoot = character
+        and character:FindFirstChild("HumanoidRootPart")
+
+    if not character or not myRoot then
+        SetStatus("YOUR CHARACTER NOT FOUND", false)
+        return
+    end
+
+    -- Position beside the selected player.
+    local destination = targetRoot.CFrame * CFrame.new(4, 0, 0)
+
+    character:PivotTo(destination)
+
+    SetStatus("TELEPORT REQUESTED", true)
+end
+
+--========================================================
 -- SETTINGS SAVE / RESTORE
 --========================================================
 
@@ -1284,6 +1319,10 @@ local function RefreshTabs()
                 dropdown.Size = UDim2.new(1, 0, 0, 0)
                 selectionButton.Text = "SELECT PLAYER  ▼"
             end
+        end)
+
+        Button(Content, "TELEPORT TO SELECTED PLAYER", function()
+            TeleportToSelectedPlayer()
         end)
 
         Button(Content, "CLEAR SELECTED PLAYER", function()
